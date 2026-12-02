@@ -1,3 +1,17 @@
+/* ============================================================
+   THEME TOKENS — change these to re-skin the whole site
+   ============================================================ */
+:root {
+  --primary:            #0d9488;   /* main brand colour (buttons, links) */
+  --primary-hover:      #0f766e;   /* hover state */
+  --primary-dark:       #115e59;   /* gradient dark stop, logo */
+  --primary-highlight:  #5eead4;   /* underline / light accent */
+  --primary-border:     #99f6e4;   /* card hover border */
+  --primary-tint:       #f0fdfa;   /* very light background tint */
+  --primary-shadow:     rgba(13, 148, 136, 0.3);
+  --primary-shadow-soft:rgba(13, 148, 136, 0.2);
+}
+
 /* RESET & BASE */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -19,7 +33,7 @@ body {
   top: 0;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(4px);
-  border-bottom: 1px solid #eef2ff;
+  border-bottom: 1px solid var(--primary-tint);
   z-index: 1000;
   transition: all 0.2s ease;
 }
@@ -40,7 +54,7 @@ body {
   font-weight: 800;
   font-size: 1.6rem;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -66,7 +80,7 @@ body {
 
 .nav-links a:hover,
 .nav-links a.active,
-.nav-links a[aria-current="page"] { color: #2563eb; }
+.nav-links a[aria-current="page"] { color: var(--primary); }
 
 /* FLOATING WHATSAPP */
 .whatsapp-float {
@@ -106,7 +120,7 @@ body {
   word-break: break-word;
 }
 
-.hero-highlight { color: #2563eb; border-bottom: 3px solid #93c5fd; }
+.hero-highlight { color: var(--primary); border-bottom: 3px solid var(--primary-highlight); }
 
 .hero-content p {
   font-size: 1.1rem;
@@ -117,7 +131,7 @@ body {
 
 .hero-stats { display: flex; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap; }
 .stat-item { text-align: left; }
-.stat-number { font-weight: 800; font-size: 1.8rem; color: #2563eb; }
+.stat-number { font-weight: 800; font-size: 1.8rem; color: var(--primary); }
 
 .hero-image {
   flex: 1 1 280px;
@@ -129,7 +143,7 @@ body {
 .hero-image img { width: 100%; display: block; object-fit: cover; height: auto; }
 
 .btn-primary {
-  background-color: #2563eb;
+  background-color: var(--primary);
   color: #fff;
   font-weight: 700;
   font-size: 1.125rem;
@@ -137,21 +151,21 @@ body {
   border: none;
   border-radius: 0.75rem;
   cursor: pointer;
-  box-shadow: 0 4px 8px rgb(37 99 235 / 0.3);
+  box-shadow: 0 4px 8px var(--primary-shadow);
   transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
   display: inline-block;
   width: auto;
   text-decoration: none;
 }
 
-.btn-primary:hover { background-color: #1e40af; transform: translateY(-2px); }
+.btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
 
 /* PAGE HEADER (for inner pages) */
 .page-header {
   background: linear-gradient(145deg, #fafcff 0%, #ffffff 100%);
   padding: 3rem 0 2rem;
   text-align: center;
-  border-bottom: 1px solid #eef2ff;
+  border-bottom: 1px solid var(--primary-tint);
 }
 
 .page-header h1 {
@@ -187,13 +201,13 @@ body {
   text-align: center;
   transition: all 0.25s ease;
   box-shadow: 0 4px 10px rgba(0,0,0,0.02);
-  border: 1px solid #eef2ff;
+  border: 1px solid var(--primary-tint);
 }
 
 .service-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 25px -12px rgba(37,99,235,0.15);
-  border-color: #bfdbfe;
+  box-shadow: 0 20px 25px -12px rgba(13, 148, 136, 0.15);
+  border-color: var(--primary-border);
 }
 
 .service-image {
@@ -223,7 +237,7 @@ body {
   overflow: hidden;
   box-shadow: 0 10px 20px rgba(0,0,0,0.05);
   transition: transform 0.2s;
-  border: 1px solid #eef2ff;
+  border: 1px solid var(--primary-tint);
   display: flex;
   flex-direction: column;
 }
@@ -233,7 +247,7 @@ body {
 .project-image {
   width: 100%;
   height: 180px;
-  background-color: #eef2ff;
+  background-color: var(--primary-tint);
   object-fit: contain;
   padding: 6px;
   background: #f8fafc;
@@ -259,7 +273,7 @@ body {
 }
 
 .project-links a {
-  color: #2563eb;
+  color: var(--primary);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
@@ -269,7 +283,7 @@ body {
   gap: 6px;
 }
 
-.project-links a:hover { color: #1e40af; text-decoration: underline; }
+.project-links a:hover { color: var(--primary-hover); text-decoration: underline; }
 
 /* ABOUT */
 .about { padding: 3rem 0; background: #f1f5f9; }
@@ -318,7 +332,7 @@ body {
 }
 
 .contact-detail i { font-size: 1.3rem; width: 1.8rem; }
-.contact-detail a { color: #93c5fd; text-decoration: none; }
+.contact-detail a { color: var(--primary-highlight); text-decoration: none; }
 .contact-detail a:hover { text-decoration: underline; }
 
 .whatsapp-btn {
@@ -357,12 +371,12 @@ body {
 .input-group input:focus,
 .input-group textarea:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-shadow-soft);
 }
 
 .btn-submit {
-  background: #2563eb;
+  background: var(--primary);
   border: none;
   padding: 0.8rem 1.8rem;
   border-radius: 2rem;
@@ -374,11 +388,11 @@ body {
   font-size: 1rem;
 }
 
-.btn-submit:hover { background: #1e40af; }
+.btn-submit:hover { background: var(--primary-hover); }
 
 /* CTA BANNER (used on inner pages) */
 .cta-banner {
-  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
   color: white;
   text-align: center;
   padding: 3rem 1.5rem;
@@ -392,7 +406,7 @@ body {
 
 .cta-banner .btn-primary {
   background: white;
-  color: #1e40af;
+  color: var(--primary-hover);
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
@@ -401,7 +415,7 @@ body {
 /* FOOTER */
 footer { background: #0f172a; color: #94a3b8; padding: 1.8rem 0; text-align: center; }
 
-footer a { color: #93c5fd; text-decoration: none; }
+footer a { color: var(--primary-highlight); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
 /* MEDIA QUERIES */
