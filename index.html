@@ -3,621 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Foxwide Company Limited | IT Solutions & Projects</title>
-  <!-- Google Fonts + Font Awesome for icons -->
+  <title>Foxwide Company Limited | IT Solutions, Web Development & Repairs in Kenya</title>
+  <meta name="description" content="Foxwide Company Limited — trusted IT partner in Kenya for computer repair, web & app development, cybersecurity, CCTV and WiFi installation. Get a free consultation." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    /* RESET & BASE */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      width: 100%;
-      overflow-x: hidden; /* prevent horizontal scroll */
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #ffffff;
-      color: #1f2937;
-      line-height: 1.5;
-      scroll-behavior: smooth;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* HEADER & NAVIGATION – MOBILE FRIENDLY */
-    .site-header {
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(4px);
-      border-bottom: 1px solid #eef2ff;
-      z-index: 1000;
-      transition: all 0.2s ease;
-    }
-
-    .header-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 72px;
-      flex-wrap: wrap;           /* allow wrapping on small screens */
-    }
-
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .logo-img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    .logo-text {
-      font-weight: 800;
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      white-space: nowrap;
-    }
-
-    /* NAV – wraps and centers on small screens */
-    .nav-links {
-      display: flex;
-      gap: 1.8rem;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .nav-links a {
-      font-weight: 600;
-      color: #1e293b;
-      transition: color 0.2s;
-      text-decoration: none;
-      font-size: 0.95rem;
-      white-space: nowrap;
-    }
-
-    .nav-links a:hover, .nav-links a.active {
-      color: #2563eb;
-    }
-
-    /* FLOATING WHATSAPP */
-    .whatsapp-float {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background-color: #25D366;
-      color: white;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-      z-index: 1100;
-      transition: transform 0.2s, background 0.2s;
-      cursor: pointer;
-      border: none;
-      text-decoration: none;
-    }
-
-    .whatsapp-float:hover {
-      transform: scale(1.08);
-      background-color: #20b859;
-    }
-
-    /* HERO – stacks on mobile */
-    .hero {
-      padding: 2.5rem 0 2rem;
-      background: linear-gradient(145deg, #fafcff 0%, #ffffff 100%);
-    }
-    .hero-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 2rem;
-    }
-    .hero-content {
-      flex: 1 1 300px;
-      min-width: 0; /* prevent overflow */
-    }
-    .hero-content h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      line-height: 1.2;
-      color: #0f172a;
-      margin-bottom: 0.75rem;
-      word-break: break-word;
-    }
-    .hero-highlight {
-      color: #2563eb;
-      border-bottom: 3px solid #93c5fd;
-    }
-    .hero-content p {
-      font-size: 1.1rem;
-      color: #475569;
-      margin: 1rem 0 1.5rem;
-      max-width: 550px;
-    }
-    .hero-stats {
-      display: flex;
-      gap: 2rem;
-      margin: 1.5rem 0;
-      flex-wrap: wrap;
-    }
-    .stat-item {
-      text-align: left;
-    }
-    .stat-number {
-      font-weight: 800;
-      font-size: 1.8rem;
-      color: #2563eb;
-    }
-    .hero-image {
-      flex: 1 1 280px;
-      border-radius: 2rem;
-      overflow: hidden;
-      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
-    }
-    .hero-image img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-      height: auto;
-    }
-    .btn-primary {
-      background-color: #2563eb;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.125rem;
-      padding: 0.75rem 2rem;
-      border: none;
-      border-radius: 0.75rem;
-      cursor: pointer;
-      box-shadow: 0 4px 8px rgb(37 99 235 / 0.3);
-      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-      display: inline-block; /* keeps it tight */
-      width: auto;
-    }
-    .btn-primary:hover {
-      background-color: #1e40af;
-      transform: translateY(-2px);
-    }
-
-    /* SERVICES – grid adapts */
-    .section-title {
-      font-size: 2.2rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 2rem;
-      color: #0f172a;
-      padding: 0 0.5rem;
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.8rem;
-      margin: 1.5rem 0;
-    }
-    .service-card {
-      background: #f8fafc;
-      border-radius: 1.5rem;
-      padding: 1.5rem 1.2rem;
-      text-align: center;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
-      border: 1px solid #eef2ff;
-    }
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 25px -12px rgba(37,99,235,0.15);
-      border-color: #bfdbfe;
-    }
-    .service-image {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 1rem;
-      margin-bottom: 1rem;
-      background: #e2e8f0;
-    }
-    .service-title {
-      font-weight: 700;
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-      color: #0f172a;
-    }
-    .service-desc {
-      color: #475569;
-      font-size: 0.95rem;
-    }
-
-    /* PROJECTS – grid goes 1 column on phone */
-    .projects {
-      background-color: #fefefe;
-      padding: 3rem 0;
-    }
-    
-    #projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.8rem;
-    }
-    
-    .project-card {
-      background: white;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-      transition: transform 0.2s;
-      border: 1px solid #eef2ff;
-      display: flex;
-      flex-direction: column;
-    }
-    .project-card:hover {
-      transform: translateY(-5px);
-    }
-    
-    .project-image {
-      width: 100%;
-      height: 180px;
-      background-color: #eef2ff;
-      object-fit: contain;
-      padding: 6px;
-      background: #f8fafc;
-    }
-    
-    .project-content {
-      padding: 1.2rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .project-title {
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      color: #0f172a;
-    }
-    
-    .project-description {
-      color: #475569;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      flex: 1;
-      margin-bottom: 1rem;
-    }
-    
-    .project-links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding-top: 0.5rem;
-      border-top: 1px solid #f1f5f9;
-    }
-    
-    .project-links a {
-      color: #2563eb;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    
-    .project-links a:hover {
-      color: #1e40af;
-      text-decoration: underline;
-    }
-
-    /* ABOUT – stacks nicely */
-    .about {
-      padding: 3rem 0;
-      background: #f1f5f9;
-    }
-    .about-inner {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      align-items: center;
-    }
-    .about-text {
-      flex: 1 1 300px;
-      min-width: 0;
-    }
-    .about-text h2 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-    .about-text p {
-      margin-bottom: 1rem;
-      color: #334155;
-    }
-    .about-badge {
-      background: white;
-      border-radius: 50px;
-      padding: 0.5rem 1.2rem;
-      font-weight: 500;
-      display: inline-block;
-      margin-top: 0.8rem;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-      font-size: 0.9rem;
-      word-break: break-word;
-    }
-    .about-image {
-      flex: 1 1 260px;
-      border-radius: 1.5rem;
-      overflow: hidden;
-    }
-    .about-image img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* CONTACT – stacks, info and form full width */
-    .contact-section {
-      padding: 3rem 0;
-      background: #ffffff;
-    }
-    .contact-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      background: #f9fafb;
-      border-radius: 2rem;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
-    }
-    .contact-info {
-      flex: 1 1 280px;
-      padding: 2rem 1.8rem;
-      background: #0f172a;
-      color: white;
-    }
-    .contact-info h3 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-      color: white;
-    }
-    .contact-detail {
-      margin: 1.5rem 0;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      word-break: break-word;
-    }
-    .contact-detail i {
-      font-size: 1.3rem;
-      width: 1.8rem;
-    }
-    .whatsapp-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #25D366;
-      padding: 0.7rem 1.5rem;
-      border-radius: 50px;
-      color: white;
-      font-weight: 700;
-      margin-top: 1rem;
-      transition: background 0.2s;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-    .whatsapp-btn:hover {
-      background: #128C7E;
-    }
-    .contact-form-side {
-      flex: 1 1 300px;
-      padding: 2rem 1.8rem;
-    }
-    .input-group {
-      margin-bottom: 1.2rem;
-    }
-    .input-group input, .input-group textarea {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      font-family: inherit;
-      transition: 0.2s;
-      font-size: 0.95rem;
-    }
-    .input-group input:focus, .input-group textarea:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
-    }
-    .btn-submit {
-      background: #2563eb;
-      border: none;
-      padding: 0.8rem 1.8rem;
-      border-radius: 2rem;
-      font-weight: 700;
-      color: white;
-      cursor: pointer;
-      transition: 0.2s;
-      width: 100%; /* full width on mobile */
-      font-size: 1rem;
-    }
-    .btn-submit:hover {
-      background: #1e40af;
-    }
-
-    footer {
-      background: #0f172a;
-      color: #94a3b8;
-      padding: 1.8rem 0;
-      text-align: center;
-    }
-
-    /* ---------- MEDIA QUERIES FOR MOBILE ---------- */
-    @media (max-width: 760px) {
-      .header-flex {
-        height: auto;
-        padding: 0.8rem 0;
-        flex-direction: column;
-        gap: 0.6rem;
-      }
-      .logo-area {
-        align-self: center;
-      }
-      .nav-links {
-        gap: 1rem 1.4rem;
-        justify-content: center;
-        width: 100%;
-      }
-      .nav-links a {
-        font-size: 0.9rem;
-      }
-      .hero {
-        padding: 1.8rem 0 1.5rem;
-      }
-      .hero-content h1 {
-        font-size: 2.2rem;
-        text-align: center;
-      }
-      .hero-content p {
-        font-size: 1rem;
-        text-align: center;
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .hero-stats {
-        justify-content: center;
-        gap: 1.5rem;
-      }
-      .stat-item {
-        text-align: center;
-      }
-      .btn-primary {
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-        width: 100%;
-        text-align: center;
-      }
-      .section-title {
-        font-size: 1.9rem;
-        margin-bottom: 1.5rem;
-      }
-      .services-grid {
-        grid-template-columns: 1fr;
-        gap: 1.4rem;
-      }
-      .service-image {
-        height: 140px;
-      }
-      #projects-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-      .about-inner {
-        flex-direction: column;
-      }
-      .about-text h2 {
-        font-size: 1.7rem;
-        text-align: center;
-      }
-      .about-text p {
-        text-align: center;
-      }
-      .about-badge {
-        display: block;
-        text-align: center;
-        font-size: 0.8rem;
-        padding: 0.5rem 0.8rem;
-        margin-left: auto;
-        margin-right: auto;
-        max-width: 95%;
-      }
-      .about-image {
-        width: 100%;
-      }
-      .contact-wrapper {
-        flex-direction: column;
-        border-radius: 1.5rem;
-      }
-      .contact-info {
-        padding: 1.8rem 1.5rem;
-        text-align: center;
-      }
-      .contact-info h3 {
-        font-size: 1.6rem;
-        text-align: center;
-      }
-      .contact-detail {
-        justify-content: center;
-        margin: 1rem 0;
-      }
-      .whatsapp-btn {
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .contact-form-side {
-        padding: 1.8rem 1.5rem;
-      }
-      .contact-form-side h3 {
-        text-align: center;
-        font-size: 1.5rem;
-      }
-      .btn-submit {
-        font-size: 1rem;
-      }
-      .whatsapp-float {
-        width: 52px;
-        height: 52px;
-        font-size: 28px;
-        bottom: 16px;
-        right: 16px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        padding: 0 1rem;
-      }
-      .hero-content h1 {
-        font-size: 1.9rem;
-      }
-      .stat-number {
-        font-size: 1.5rem;
-      }
-      .project-links {
-        justify-content: center;
-      }
-      .project-links a {
-        font-size: 0.85rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
@@ -627,309 +17,132 @@
       <img src="foxwide-logo.jpg" alt="Foxwide Logo" class="logo-img" onerror="this.src='https://placehold.co/40x40/2563eb/white?text=F'">
       <span class="logo-text">Foxwide</span>
     </div>
-    <nav class="nav-links">
-      <a href="#home" class="active">Home</a>
-      <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- Homepage Hero -->
-  <section id="home" class="hero">
+  <!-- Hero -->
+  <section class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
         <h1>Future-ready <span class="hero-highlight">IT Solutions</span> & Digital Excellence</h1>
-        <p>Unlock your business potential with Foxwide Company Limited — your one-stop partner for computer repair, custom web & app development, cybersecurity and networking. We don’t just fix, we propel your growth with reliable, future-proof solutions trusted by businesses across Kenya.</p>
+        <p>Unlock your business potential with Foxwide Company Limited — your one-stop partner for computer repair, custom web & app development, cybersecurity and networking. We don't just fix, we propel your growth with reliable, future-proof solutions trusted by businesses across Kenya.</p>
         <div class="hero-stats">
           <div class="stat-item"><span class="stat-number">20+</span><br>Projects</div>
           <div class="stat-item"><span class="stat-number">98%</span><br>Client Sat.</div>
           <div class="stat-item"><span class="stat-number">24/7</span><br>Support</div>
         </div>
-        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a free consultation →</button>
+        <a href="contact.html" class="btn-primary">Get a free consultation →</a>
       </div>
       <div class="hero-image">
-        <img src="technician repairing a computer.png" alt="Technician repairing a computer" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=IT+Support'">
+        <img src="technician-repairing-a-computer.png" alt="Technician repairing a computer" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=IT+Support'">
       </div>
     </div>
   </section>
 
-  <!-- Services Section -->
-  <section id="services" class="container" style="padding: 2rem 0 3rem;">
-    <h2 class="section-title">Our Core Services</h2>
+  <!-- Quick service overview (short version, links to full page) -->
+  <section class="container" style="padding: 2rem 0 1rem;">
+    <h2 class="section-title">What We Do</h2>
     <div class="services-grid">
-      <!-- Original Foxwide services -->
       <div class="service-card">
-        <img src="computer_repair.jpg" alt="Computer Repair" class="service-image" onerror="this.src='https://placehold.co/400x200/2563eb/white?text=Repair'">
-        <div class="service-title">Computer Repair & Maintenance</div>
-        <div class="service-desc">Expert diagnostics, repairs, and preventive maintenance to keep your computer running smoothly.</div>
+        <i class="fas fa-tools" style="font-size:2.5rem;color:#2563eb;margin-bottom:1rem;"></i>
+        <div class="service-title">IT Repairs & Sales</div>
+        <div class="service-desc">Computer repair, maintenance, and quality hardware sales.</div>
       </div>
       <div class="service-card">
-        <img src="computer sales.png" alt="Computer Sales" class="service-image" onerror="this.src='https://placehold.co/400x200/2563eb/white?text=Sales'">
-        <div class="service-title">Computer Sales</div>
-        <div class="service-desc">Wide selection of quality new and refurbished computers tailored to your needs.</div>
+        <i class="fas fa-code" style="font-size:2.5rem;color:#2563eb;margin-bottom:1rem;"></i>
+        <div class="service-title">Web & App Development</div>
+        <div class="service-desc">Custom websites and applications built for performance.</div>
       </div>
       <div class="service-card">
-        <img src="web development.png" alt="Web Development" class="service-image" onerror="this.src='https://placehold.co/400x200/2563eb/white?text=Web+Dev'">
-        <div class="service-title">Web Development</div>
-        <div class="service-desc">Custom websites and applications crafted for performance, responsiveness, and scalability.</div>
+        <i class="fas fa-video" style="font-size:2.5rem;color:#2563eb;margin-bottom:1rem;"></i>
+        <div class="service-title">CCTV & Networking</div>
+        <div class="service-desc">Professional surveillance and secure wireless installation.</div>
       </div>
       <div class="service-card">
-        <img src="web design.png" alt="Web Design" class="service-image" onerror="this.src='https://placehold.co/400x200/2563eb/white?text=Web+Design'">
-        <div class="service-title">Web Design</div>
-        <div class="service-desc">Modern, clean, and user-friendly designs that showcase your brand and engage visitors.</div>
-      </div>
-      <div class="service-card">
-        <img src="app_development.jpg" alt="App Development" class="service-image" onerror="this.src='https://placehold.co/400x200/2563eb/white?text=App+Development'">
-        <div class="service-title">App Development</div>
-        <div class="service-desc">Custom mobile and web applications built with modern frameworks for seamless performance across all platforms.</div>
-      </div>
-      <div class="service-card">
-        <img src="cctv installation.png" alt="CCTV Installation" class="service-image" onerror="this.src='https://placehold.co/400x200/2563eb/white?text=CCTV'">
-        <div class="service-title">CCTV Installation</div>
-        <div class="service-desc">Professional surveillance setup for premises security and peace of mind.</div>
-      </div>
-      <div class="service-card">
-        <img src="wifi installation.png" alt="WiFi Installation" class="service-image" onerror="this.src='https://placehold.co/400x200/2563eb/white?text=WiFi'">
-        <div class="service-title">WiFi Installation</div>
-        <div class="service-desc">Reliable and secure wireless networking solutions for your home or office.</div>
-      </div>
-
-      <!-- New services -->
-      <div class="service-card">
-        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="SEO Services" class="service-image">
-        <div class="service-title">SEO Services</div>
-        <div class="service-desc">Boost your online visibility and rank higher on search engines with data-driven SEO strategies.</div>
-      </div>
-      <div class="service-card">
-        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Graphic Design" class="service-image">
-        <div class="service-title">Graphic Design</div>
-        <div class="service-desc">Logos, brand identities, business cards, brochures, and marketing materials that stand out.</div>
-      </div>
-      <div class="service-card">
-        <img src="digital_marketing.jpg" alt="Digital Marketing" class="service-image">
+        <i class="fas fa-bullhorn" style="font-size:2.5rem;color:#2563eb;margin-bottom:1rem;"></i>
         <div class="service-title">Digital Marketing</div>
-        <div class="service-desc">Social media management, Google Ads, content creation, and campaigns that convert.</div>
+        <div class="service-desc">SEO, branding, and campaigns that convert.</div>
       </div>
-      <div class="service-card">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="E-commerce Solutions" class="service-image">
-        <div class="service-title">E-commerce Solutions</div>
-        <div class="service-desc">Secure, mobile-friendly online stores with payment integration and easy product management.</div>
-      </div>
-      <div class="service-card">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Research Marketing" class="service-image">
-        <div class="service-title">Research Marketing</div>
-        <div class="service-desc">Market research and competitor analysis to guide your branding and growth strategy.</div>
-      </div>
-      <div class="service-card">
-        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Brand Strategy" class="service-image">
-        <div class="service-title">Brand Strategy & Identity</div>
-        <div class="service-desc">From strategy to visuals — we craft unforgettable brand identities that fuel growth.</div>
-      </div>
-      <div class="service-card">
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Website Maintenance" class="service-image">
-        <div class="service-title">Website Maintenance & Support</div>
-        <div class="service-desc">Ongoing maintenance, security updates, backups, content updates, and technical support.</div>
-      </div>
+    </div>
+    <div style="text-align:center; margin: 2rem 0 3rem;">
+      <a href="services.html" class="btn-primary">View all services →</a>
     </div>
   </section>
 
-  <!-- Projects Section -->
-  <section id="projects" class="projects">
+  <!-- Featured projects  -->
+  <section class="projects">
     <div class="container">
-      <h2 class="section-title">Our Projects</h2>
+      <h2 class="section-title">Featured Projects</h2>
       <div id="projects-grid">
-        <!-- Project 1: TaskVera -->
         <article class="project-card">
-          <img class="project-image" src="Taskvera_homepage.png" alt="TaskVera - Next.js task management and collaboration platform" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=TaskVera'">
+          <img class="project-image" src="Taskvera-homepage.png" alt="TaskVera task management platform" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=TaskVera'">
           <div class="project-content">
             <h3 class="project-title">TaskVera</h3>
-            <p class="project-description">Built a full-stack task management and collaboration platform with Next.js, TypeScript, and Supabase that streamlines team workflows and boosts productivity. Features real-time chat, role-based authentication, Supabase RLS security policies, and a fully responsive Tailwind UI — helping teams stay organized and deliver projects faster.</p>
+            <p class="project-description">Full-stack task management and collaboration platform built with Next.js, TypeScript, and Supabase — real-time chat, RBAC, and a responsive Tailwind UI.</p>
             <div class="project-links">
-              <a href="https://github.com/braysonimbambi455/Taskvera-mvp" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
               <a href="https://www.taskvera.co.ke/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
             </div>
           </div>
         </article>
-
-        <!-- Project 2: Cotland Properties -->
         <article class="project-card">
-          <img class="project-image" src="cotland_properties.png" alt="Cotland Properties - static real estate property listing website" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=Cotland+Properties'">
+          <img class="project-image" src="cotland-properties.png" alt="Cotland Properties real estate website" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=Cotland+Properties'">
           <div class="project-content">
             <h3 class="project-title">Cotland Properties</h3>
-            <p class="project-description">A fast, fully static real estate website with client-side filtering and a clean, modern design. Built entirely with HTML, CSS, and vanilla JavaScript, it loads instantly, requires no backend, and showcases 200+ property listings with smooth interactions.</p>
+            <p class="project-description">Fast, fully static real estate site with client-side filtering and 200+ listings — built with pure HTML, CSS, and vanilla JavaScript.</p>
             <div class="project-links">
-              <a href="https://github.com/braysonimbambi455/Cotland_properties.git" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
               <a href="https://www.cotlandproperties.co.ke/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
             </div>
           </div>
         </article>
-
-        <!-- Project 3: Misspat Tiles & Interiors -->
         <article class="project-card">
-          <img class="project-image" src="misspat_tiles_and_interiors.png" alt="Misspat Tiles & Interiors - interior design showcase" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=Misspat+Tiles'">
+          <img class="project-image" src="leantex-home-pic.png" alt="Leantex company limited website" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=Leantex'">
           <div class="project-content">
-            <h3 class="project-title">Misspat Tiles & Interiors</h3>
-            <p class="project-description">A modern, visually stunning website for an interior design and tiles company. The platform showcases their portfolio, services, and product range with a clean, elegant interface that reflects the brand's premium aesthetic. Improved client engagement by 55%.</p>
-            <div class="project-links">
-              <a href="https://github.com/braysonimbambi455/misspat_tiles_and_interiors.git" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4: Website Teams -->
-        <article class="project-card">
-          <img class="project-image" src="website_teams.png" alt="Website Teams - static collaboration platform for web development teams" onerror="this.src='https://placehold.co/600x400/2563eb/white?text=Website+Teams'">
-          <div class="project-content">
-            <h3 class="project-title">Website Teams</h3>
-            <p class="project-description">A clean, static informational website designed for web development teams to showcase their projects, share resources, and display team member profiles. Built with HTML, CSS, and JavaScript, it serves as a professional front-facing hub with a modern, responsive layout.</p>
-            <div class="project-links">
-              <a href="https://github.com/braysonimbambi455/Website_teams.git" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 5: Leantex Company Limited -->
-        <article class="project-card">
-          <img class="project-image" src="leantex-home-pic.png" alt="Leantex company limited website homepage showing business management platform">
-          <div class="project-content">
-            <h3 class="project-title">Leantex company limited website</h3>
-            <p class="project-description">The Leantex Platform is a web-based system designed to help Leantex Company Limited manage service bookings, customers and business operations efficiently. It was developed using Django and Python for the backend, with HTML5, CSS3 and Bootstrap for the frontend and PostgreSQL as the database.</p>
+            <h3 class="project-title">Leantex Company Limited</h3>
+            <p class="project-description">Web-based service booking and business management system built with Django, Python, Bootstrap, and PostgreSQL.</p>
             <div class="project-links">
               <a href="https://leantex-company-limited.onrender.com" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
             </div>
           </div>
         </article>
-
-        <!-- Project 6: Developer Toolkit Hub -->
-        <article class="project-card">
-          <img class="project-image" src="devtoolkit .png" alt="Developer Toolkit Hub dashboard interface with developer tools and dark mode">
-          <div class="project-content">
-            <h3 class="project-title">Developer Toolkit Hub</h3>
-            <p class="project-description">An all-in-one dashboard organizing important developer tools in a single interface. Features include real-time search, category filtering, persistent dark mode and responsive design. Built with HTML5, CSS3 and vanilla JavaScript to help developers quickly access JSON formatters, API clients, AI tools, color palettes, Git references, converters, and speed tests without endless bookmarking.</p>
-            <div class="project-links">
-              <a href="https://developer-toolkit-hub.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-            </div>
-          </div>
-        </article>
-        
-        <!-- Project 7: SSD Lifespan Analyzer -->
-        <article class="project-card">
-          <img class="project-image" src="ssd lifespan analyzer.png" alt="SSD lifespan analyzer software interface showing drive health metrics">
-          <div class="project-content">
-            <h3 class="project-title">SSD lifespan analyzer</h3>
-            <p class="project-description">Developed a cross platform SSD lifespan analysis tool using Python and Windows batch scripting, enabling users to detect their actual SSD model, calculate remaining endurance based on real-time input and estimate lifespan in years with customizable usage patterns.</p>
-            <div class="project-links">
-              <a href="https://ssd-lifespan-analyzer.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 8: AI Model Development -->
-        <article class="project-card">
-          <img class="project-image" src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Artificial intelligence and machine learning model development visualization">
-          <div class="project-content">
-            <h3 class="project-title">AI Model Development (Google Colab)</h3>
-            <p class="project-description">Developed and trained artificial intelligence models using Python in Google Colab, including data preprocessing, model training, evaluation, and visualization with TensorFlow, Scikit-learn and Pandas.</p>
-            <div class="project-links">
-              <a href="#" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-            </div>
-          </div>
-        </article>
+      </div>
+      <div style="text-align:center; margin-top: 2rem;">
+        <a href="projects.html" class="btn-primary">See all projects →</a>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="about">
-    <div class="container about-inner">
-      <div class="about-text">
-        <h2>About Foxwide Company Limited</h2>
-        <p>Foxwide Company Limited is a trusted IT solutions provider based in Kenya, delivering reliable computer repair, web & app development, cybersecurity, and networking services. With a proven track record of excellence, we have successfully repaired and maintained <strong>over 50 laptops and computers</strong>, ensuring our clients' systems run at peak performance.</p>
-        <p>Our portfolio includes <strong>more than 10 websites</strong> developed for diverse clients — from business management platforms to developer toolkits. We have also built <strong>2 custom applications</strong> tailored to specific client needs. In addition, we have completed <strong>CCTV and WiFi installations for over 10 clients</strong>, providing robust security and connectivity solutions.</p>
-        <p>Every project is backed by our commitment to quality, transparency, and exceptional customer care. Whether you need a quick repair or a full-scale digital transformation, Foxwide delivers future-ready technology that empowers your success.</p>
-        <div class="about-badge"><i class="fas fa-medal"></i> Certified Experts | 24/7 Support | 50+ Repairs | 10+ Websites | 2 Apps | 10+ Installations</div>
-      </div>
-      <div class="about-image">
-        <img src="foxwide team.jpg" alt="Foxwide Team" onerror="this.src='https://placehold.co/500x400/2563eb/white?text=Foxwide+Team'">
-      </div>
+  <!-- CTA -->
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Ready to grow with Foxwide?</h2>
+      <p>Get a free consultation — we respond within hours.</p>
+      <a href="contact.html" class="btn-primary">Contact us →</a>
     </div>
-  </section>
-
-  <!-- Contact with WhatsApp Integration -->
-  <section id="contact" class="contact-section">
-    <div class="container contact-wrapper">
-      <div class="contact-info">
-        <h3>Let's talk<br>tech & innovation</h3>
-        <p>Reach out for any inquiries or request a quote — we respond within hours.</p>
-        <div class="contact-detail"><i class="fas fa-phone-alt"></i> <span>+254 793 814 747</span></div>
-        <div class="contact-detail"><i class="fas fa-envelope"></i> <span>foxwidecompanylimited@gmail.com</span></div>
-        <div class="contact-detail"><i class="fas fa-clock"></i> <span>Mon-Sat: 8AM–6PM</span></div>
-        <!-- WhatsApp button - simplified text -->
-        <a href="https://wa.me/254793814747?text=Hello%20Foxwide%2C%20I%20need%20assistance%20with%20IT%20services%2Fprojects%20inquiry" target="_blank" class="whatsapp-btn">
-          <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-        </a>
-        <p style="font-size:0.8rem; margin-top:1rem;">Official WhatsApp Business — instant replies</p>
-      </div>
-      <div class="contact-form-side">
-        <h3 style="margin-bottom:1.2rem;">Send a message</h3>
-        <form id="contactForm">
-          <div class="input-group"><input type="text" placeholder="Full name" id="nameInput" required></div>
-          <div class="input-group"><input type="email" placeholder="Email address" id="emailInput" required></div>
-          <div class="input-group"><textarea rows="3" placeholder="Tell us about your project..." id="msgInput" required></textarea></div>
-          <button type="submit" class="btn-submit">Submit inquiry <i class="fas fa-arrow-right"></i></button>
-        </form>
-        <p id="formFeedback" style="margin-top:1rem; font-size:0.85rem;"></p>
-      </div>
-    </div>
-  </section>
+  </div>
 </main>
 
 <footer>
   <div class="container">
     <p>© 2026 Foxwide Company Limited — Innovation meets reliability. All rights reserved.</p>
-    <p style="margin-top: 8px;"><i class="fab fa-whatsapp"></i> WhatsApp Business | <i class="fas fa-shield-alt"></i> Secure & trusted</p>
+    <p style="margin-top: 8px;">
+      <i class="fab fa-whatsapp"></i> WhatsApp Business |
+      <i class="fas fa-shield-alt"></i> Secure & trusted
+    </p>
   </div>
 </footer>
 
-<!-- Floating WhatsApp Button -->
 <a href="https://wa.me/254793814747?text=Hi%20Foxwide%2C%20I%20saw%20your%20website%20and%20I%20need%20assistance" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
 
-<script>
-  // Contact form handler
-  const contactForm = document.getElementById('contactForm');
-  if(contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('nameInput').value.trim();
-      const email = document.getElementById('emailInput').value.trim();
-      const message = document.getElementById('msgInput').value.trim();
-      if(!name || !email || !message) {
-        document.getElementById('formFeedback').innerHTML = '<span style="color:#b91c1c;">Please fill all fields.</span>';
-        return;
-      }
-      document.getElementById('formFeedback').innerHTML = '<span style="color:#15803d;">✅ Thanks! We will get back to you within 24 hours. Meanwhile, chat via WhatsApp for instant replies.</span>';
-      contactForm.reset();
-      setTimeout(() => {
-        document.getElementById('formFeedback').innerHTML = '';
-      }, 5000);
-    });
-  }
-
-  // Fallback for any broken images
-  const allImgs = document.querySelectorAll('img');
-  allImgs.forEach(img => {
-    img.addEventListener('error', function() {
-      if(!this.src.includes('placehold')) {
-        this.src = 'https://placehold.co/600x400/e2e8f0/1e293b?text=Foxwide';
-      }
-    });
-  });
-</script>
+<script src="script.js"></script>
 </body>
 </html>
