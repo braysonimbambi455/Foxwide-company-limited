@@ -96,6 +96,7 @@ h1, h2, h3, h4, h5, h6, p, a, li {
   white-space: nowrap;
 }
 
+/* Default Desktop Navigation */
 .nav-links {
   display: flex;
   gap: 1.8rem;
@@ -116,6 +117,21 @@ h1, h2, h3, h4, h5, h6, p, a, li {
 .nav-links a:hover,
 .nav-links a.active,
 .nav-links a[aria-current="page"] { color: var(--primary); }
+
+/* Hamburger Button - Hidden by default */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #1e293b;
+  font-size: 1.8rem;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s;
+}
+.menu-toggle:hover { color: var(--primary); }
 
 /* ============================================================
    FLOATING WHATSAPP
@@ -902,23 +918,57 @@ a, button, .btn-primary, .btn-submit, .whatsapp-btn,
 @media (max-width: 760px) {
   .container { padding: 0 1rem; }
 
-  /* Header stacks, nav wraps and centers */
+  /* Header - Mobile Layout (Logo + Hamburger) */
   .header-flex {
     height: auto;
     padding: 0.8rem 0;
-    flex-direction: column;
-    gap: 0.6rem;
+    flex-direction: row; /* Keep logo and button on same line */
+    flex-wrap: wrap;
+    justify-content: space-between;
   }
-  .logo-area { align-self: center; }
+  
+  .logo-area { 
+    align-self: center; 
+    width: auto;
+  }
+  
   .logo-img { width: 36px; height: 36px; }
   .logo-text { font-size: 1.35rem; }
 
-  .nav-links {
-    gap: 0.5rem 1rem;
-    justify-content: center;
-    width: 100%;
+  /* Show Hamburger */
+  .menu-toggle {
+    display: block;
   }
-  .nav-links a { font-size: 0.9rem; padding: 4px 2px; }
+
+  /* Mobile Menu Dropdown */
+  .nav-links {
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    padding: 1rem 0;
+    gap: 0;
+    border-top: 1px solid var(--primary-tint);
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  }
+
+  /* Class to toggle menu via JS */
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #f8fafc;
+  }
+  
+  .nav-links a:last-child {
+    border-bottom: none;
+  }
 
   /* Hero */
   .hero { padding: 1.75rem 0 1.5rem; }
@@ -1032,7 +1082,9 @@ a, button, .btn-primary, .btn-submit, .whatsapp-btn,
 
   .logo-text { font-size: 1.2rem; }
   .logo-img { width: 32px; height: 32px; }
-  .nav-links a { font-size: 0.85rem; }
+  
+  /* Mobile Menu Links */
+  .nav-links a { font-size: 0.95rem; }
 
   .hero-content h1 { font-size: 1.65rem; }
   .hero-content p { font-size: 0.92rem; }

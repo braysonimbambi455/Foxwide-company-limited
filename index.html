@@ -21,7 +21,14 @@
       <img src="foxwide-logo.jpg" alt="Foxwide Logo" class="logo-img" onerror="this.src='https://placehold.co/40x40/2563eb/white?text=F'">
       <span class="logo-text">Foxwide</span>
     </div>
-    <nav class="nav-links" aria-label="Main navigation">
+    
+    <!-- Hamburger Menu Button (Only visible on mobile via CSS) -->
+    <button class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
       <a href="index.html" aria-current="page">Home</a>
       <a href="services.html">Services</a>
       <a href="projects.html">Projects</a>
@@ -158,6 +165,31 @@
   <i class="fab fa-whatsapp"></i>
 </a>
 
-<script src="script.js"></script>
+<!-- Inline Script for Mobile Menu Toggle -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+        
+        // Toggle icon between bars and close (X)
+        const icon = menuBtn.querySelector('i');
+        if (icon) {
+          if (navLinks.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    }
+  });
+</script>
+
 </body>
 </html>
