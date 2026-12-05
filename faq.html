@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes" />
   <title>FAQ | Foxwide Company Limited</title>
   <meta name="description" content="Frequently asked questions about Foxwide Company Limited — IT repairs, web development, CCTV, pricing, timelines, and support across Kenya." />
+  <!-- Preconnect & fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- External stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -30,7 +34,7 @@
 
 <main>
   <!-- Page header -->
-  <section class="faq-page-header">
+  <section class="page-header faq-page-header">
     <div class="container">
       <h1>Frequently Asked <span class="hero-highlight">Questions</span></h1>
       <p class="faq-subhead">Everything you need to know about Foxwide&rsquo;s services, process, and support.</p>
@@ -46,8 +50,8 @@
         <div class="faq-item">
           <details>
             <summary>
-              What services does Foxwide offer?
-              <i class="fas fa-chevron-down faq-chevron"></i>
+              <span class="faq-question">What services does Foxwide offer?</span>
+              <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
             </summary>
             <div class="faq-answer">
               <p>Foxwide Company Limited provides end-to-end IT and digital services, including:</p>
@@ -66,8 +70,8 @@
         <div class="faq-item">
           <details>
             <summary>
-              Do you work with businesses outside Kenya?
-              <i class="fas fa-chevron-down faq-chevron"></i>
+              <span class="faq-question">Do you work with businesses outside Kenya?</span>
+              <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
             </summary>
             <div class="faq-answer">
               <p>Yes. While Foxwide is based in Kenya and trusted by local businesses, we work with clients globally. Our remote services (web development, digital marketing, cybersecurity consulting) are available worldwide. For on-site hardware and networking, we primarily serve Kenya, but we can arrange remote support or partner with local teams for international projects.</p>
@@ -79,8 +83,8 @@
         <div class="faq-item">
           <details>
             <summary>
-              How long does a typical web development project take?
-              <i class="fas fa-chevron-down faq-chevron"></i>
+              <span class="faq-question">How long does a typical web development project take?</span>
+              <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
             </summary>
             <div class="faq-answer">
               <p>Project timelines vary by complexity. A simple static site (like Cotland Properties) can be completed in <strong>1&ndash;2 weeks</strong>, while a full-stack platform (like TaskVera with real-time chat and RBAC) typically takes <strong>4&ndash;8 weeks</strong>. After a short discovery call, we&rsquo;ll provide a detailed schedule and milestones.</p>
@@ -92,8 +96,8 @@
         <div class="faq-item">
           <details>
             <summary>
-              What technologies do you use?
-              <i class="fas fa-chevron-down faq-chevron"></i>
+              <span class="faq-question">What technologies do you use?</span>
+              <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
             </summary>
             <div class="faq-answer">
               <p>Our stack is modern and flexible. Some examples from our portfolio:</p>
@@ -111,8 +115,8 @@
         <div class="faq-item">
           <details>
             <summary>
-              Do you offer ongoing maintenance and support?
-              <i class="fas fa-chevron-down faq-chevron"></i>
+              <span class="faq-question">Do you offer ongoing maintenance and support?</span>
+              <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
             </summary>
             <div class="faq-answer">
               <p>Absolutely. We provide <strong>24/7 support</strong> and offer monthly maintenance packages that cover updates, security patches, backups, and performance monitoring. Whether you need occasional fixes or a fully managed service, we can tailor a plan to your needs.</p>
@@ -124,8 +128,8 @@
         <div class="faq-item">
           <details>
             <summary>
-              Can you help with CCTV installation for my office?
-              <i class="fas fa-chevron-down faq-chevron"></i>
+              <span class="faq-question">Can you help with CCTV installation for my office?</span>
+              <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
             </summary>
             <div class="faq-answer">
               <p>Yes &mdash; our team handles professional CCTV and networking installations across Kenya. We conduct a site survey, recommend the right cameras and network setup, handle the installation, and provide training and after-sales support. <a href="contact.html">Contact us</a> to schedule a free consultation.</p>
@@ -137,8 +141,8 @@
         <div class="faq-item">
           <details>
             <summary>
-              How do I get a quote?
-              <i class="fas fa-chevron-down faq-chevron"></i>
+              <span class="faq-question">How do I get a quote?</span>
+              <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
             </summary>
             <div class="faq-answer">
               <p>It&rsquo;s easy &mdash; just reach out through our <a href="contact.html">contact page</a> or send us a WhatsApp message. Tell us about your project, and we&rsquo;ll respond within one business day with a detailed proposal and pricing. No obligation.</p>
@@ -150,8 +154,8 @@
         <div class="faq-item">
           <details>
             <summary>
-              What is your client satisfaction rate?
-              <i class="fas fa-chevron-down faq-chevron"></i>
+              <span class="faq-question">What is your client satisfaction rate?</span>
+              <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
             </summary>
             <div class="faq-answer">
               <p>We&rsquo;re proud to maintain a <strong>98% client satisfaction rate</strong> across 20+ projects. We focus on clear communication, on-time delivery, and reliable post-launch support &mdash; and it shows in our long-term client relationships.</p>
@@ -180,7 +184,7 @@
   </div>
 </footer>
 
-<a href="https://wa.me/254793814747?text=Hi%20Foxwide%2C%20I%20saw%20your%20website%20and%20I%20need%20assistance" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/254793814747?text=Hi%20Foxwide%2C%20I%20saw%20your%20website%20and%20I%20need%20assistance" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
 

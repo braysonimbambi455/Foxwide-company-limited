@@ -2,37 +2,61 @@
    THEME TOKENS — change these to re-skin the whole site
    ============================================================ */
 :root {
-  --primary:            #0d9488;   /* main brand colour (buttons, links) */
-  --primary-hover:      #0f766e;   /* hover state */
-  --primary-dark:       #115e59;   /* gradient dark stop, logo */
-  --primary-highlight:  #5eead4;   /* underline / light accent */
-  --primary-border:     #99f6e4;   /* card hover border */
-  --primary-tint:       #f0fdfa;   /* very light background tint */
+  --primary:            #0d9488;
+  --primary-hover:      #0f766e;
+  --primary-dark:       #115e59;
+  --primary-highlight:  #5eead4;
+  --primary-border:     #99f6e4;
+  --primary-tint:       #f0fdfa;
   --primary-shadow:     rgba(13, 148, 136, 0.3);
   --primary-shadow-soft:rgba(13, 148, 136, 0.2);
 }
 
-/* RESET & BASE */
+/* ============================================================
+   RESET & BASE (mobile-first)
+   ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html, body { width: 100%; overflow-x: hidden; }
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: #ffffff;
   color: #1f2937;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
 }
 
-.container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
 
-/* HEADER & NAV */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Prevent any long word from causing horizontal scroll */
+h1, h2, h3, h4, h5, h6, p, a, li {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ============================================================
+   HEADER & NAV
+   ============================================================ */
 .site-header {
   position: sticky;
   top: 0;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--primary-tint);
   z-index: 1000;
   transition: all 0.2s ease;
@@ -44,11 +68,22 @@ body {
   align-items: center;
   height: 72px;
   flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.logo-area { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
 
-.logo-img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+}
 
 .logo-text {
   font-weight: 800;
@@ -73,16 +108,18 @@ body {
   font-weight: 600;
   color: #1e293b;
   transition: color 0.2s;
-  text-decoration: none;
   font-size: 0.95rem;
   white-space: nowrap;
+  padding: 4px 0;
 }
 
 .nav-links a:hover,
 .nav-links a.active,
 .nav-links a[aria-current="page"] { color: var(--primary); }
 
-/* FLOATING WHATSAPP */
+/* ============================================================
+   FLOATING WHATSAPP
+   ============================================================ */
 .whatsapp-float {
   position: fixed;
   bottom: 20px;
@@ -100,38 +137,87 @@ body {
   z-index: 1100;
   transition: transform 0.2s, background 0.2s;
   cursor: pointer;
-  border: none;
-  text-decoration: none;
+  border: 2px solid #fff;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .whatsapp-float:hover { transform: scale(1.08); background-color: #20b859; }
 
-/* HERO */
-.hero { padding: 2.5rem 0 2rem; background: linear-gradient(145deg, #fafcff 0%, #ffffff 100%); }
-.hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.8rem;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 4px 8px var(--primary-shadow);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+  width: auto;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px var(--primary-shadow);
+}
+
+/* ============================================================
+   HERO (home page)
+   ============================================================ */
+.hero {
+  padding: 2.5rem 0 2rem;
+  background: linear-gradient(145deg, #fafcff 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--primary-tint);
+}
+
+.hero-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+
 .hero-content { flex: 1 1 300px; min-width: 0; }
 
 .hero-content h1 {
-  font-size: 3rem;
+  font-size: clamp(1.9rem, 6vw, 3rem);
   font-weight: 800;
   line-height: 1.2;
   color: #0f172a;
   margin-bottom: 0.75rem;
-  word-break: break-word;
+  letter-spacing: -0.02em;
 }
 
-.hero-highlight { color: var(--primary); border-bottom: 3px solid var(--primary-highlight); }
+.hero-highlight {
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary-highlight);
+}
 
 .hero-content p {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #475569;
   margin: 1rem 0 1.5rem;
-  max-width: 550px;
+  max-width: 580px;
+  line-height: 1.6;
 }
 
-.hero-stats { display: flex; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap; }
-.stat-item { text-align: left; }
-.stat-number { font-weight: 800; font-size: 1.8rem; color: var(--primary); }
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.stat-item { text-align: left; font-size: 0.95rem; color: #475569; }
+.stat-number { font-weight: 800; font-size: 1.8rem; color: var(--primary); line-height: 1.2; }
 
 .hero-image {
   flex: 1 1 280px;
@@ -140,57 +226,65 @@ body {
   box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
 }
 
-.hero-image img { width: 100%; display: block; object-fit: cover; height: auto; }
-
-.btn-primary {
-  background-color: var(--primary);
-  color: #fff;
-  font-weight: 700;
-  font-size: 1.125rem;
-  padding: 0.75rem 2rem;
-  border: none;
-  border-radius: 0.75rem;
-  cursor: pointer;
-  box-shadow: 0 4px 8px var(--primary-shadow);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-  display: inline-block;
-  width: auto;
-  text-decoration: none;
+.hero-image img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 600 / 400;
+  height: auto;
+  background: #e2e8f0;
 }
 
-.btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
-
-/* PAGE HEADER (for inner pages) */
+/* ============================================================
+   PAGE HEADER (inner pages: services, projects, about, faq, contact)
+   ============================================================ */
 .page-header {
   background: linear-gradient(145deg, #fafcff 0%, #ffffff 100%);
-  padding: 3rem 0 2rem;
+  padding: 2.5rem 0 2rem;
   text-align: center;
   border-bottom: 1px solid var(--primary-tint);
 }
 
 .page-header h1 {
-  font-size: 2.8rem;
+  font-size: clamp(1.9rem, 6vw, 2.8rem);
   font-weight: 800;
   color: #0f172a;
   margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
 }
 
-.page-header p { color: #475569; font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+.page-header p {
+  color: #475569;
+  font-size: 1.05rem;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
 
-/* SERVICES */
+/* ============================================================
+   SECTION TITLES
+   ============================================================ */
 .section-title {
-  font-size: 2.2rem;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
   font-weight: 700;
   text-align: center;
   margin-bottom: 2rem;
   color: #0f172a;
   padding: 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   SERVICES (home + services page)
+   ============================================================ */
+.services-section {
+  padding: 2.5rem 0 3rem;
 }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.8rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
   margin: 1.5rem 0;
 }
 
@@ -202,6 +296,8 @@ body {
   transition: all 0.25s ease;
   box-shadow: 0 4px 10px rgba(0,0,0,0.02);
   border: 1px solid var(--primary-tint);
+  display: flex;
+  flex-direction: column;
 }
 
 .service-card:hover {
@@ -219,16 +315,38 @@ body {
   background: #e2e8f0;
 }
 
-.service-title { font-weight: 700; font-size: 1.25rem; margin-bottom: 0.5rem; color: #0f172a; }
-.service-desc { color: #475569; font-size: 0.95rem; }
+.service-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  display: block;
+}
 
-/* PROJECTS */
-.projects { background-color: #fefefe; padding: 3rem 0; }
+.service-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
+
+.service-desc {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   PROJECTS (home + projects page)
+   ============================================================ */
+.projects {
+  background-color: #fefefe;
+  padding: 3rem 0;
+}
 
 #projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.8rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
 .project-card {
@@ -236,25 +354,38 @@ body {
   border-radius: 1.5rem;
   overflow: hidden;
   box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-  transition: transform 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
   border: 1px solid var(--primary-tint);
   display: flex;
   flex-direction: column;
 }
 
-.project-card:hover { transform: translateY(-5px); }
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 30px -10px rgba(0,0,0,0.1);
+}
 
 .project-image {
   width: 100%;
   height: 180px;
-  background-color: var(--primary-tint);
-  object-fit: contain;
-  padding: 6px;
+  object-fit: cover;
   background: #f8fafc;
+  display: block;
 }
 
-.project-content { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
-.project-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; color: #0f172a; }
+.project-content {
+  padding: 1.2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
 
 .project-description {
   color: #475569;
@@ -268,47 +399,91 @@ body {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  padding-top: 0.5rem;
+  padding-top: 0.75rem;
   border-top: 1px solid #f1f5f9;
 }
 
 .project-links a {
   color: var(--primary);
-  text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
   transition: color 0.2s;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 0;
 }
 
-.project-links a:hover { color: var(--primary-hover); text-decoration: underline; }
+.project-links a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
 
-/* ABOUT */
-.about { padding: 3rem 0; background: #f1f5f9; }
-.about-inner { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.about {
+  padding: 2.5rem 0;
+  background: #f1f5f9;
+}
+
+.about-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+
 .about-text { flex: 1 1 300px; min-width: 0; }
-.about-text h2 { font-size: 2rem; margin-bottom: 1rem; }
-.about-text p { margin-bottom: 1rem; color: #334155; }
+
+.about-text h2 {
+  font-size: clamp(1.6rem, 4.5vw, 2rem);
+  margin-bottom: 1rem;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+  color: #334155;
+  line-height: 1.65;
+}
 
 .about-badge {
   background: white;
   border-radius: 50px;
-  padding: 0.5rem 1.2rem;
+  padding: 0.6rem 1.2rem;
   font-weight: 500;
   display: inline-block;
   margin-top: 0.8rem;
   box-shadow: 0 1px 2px rgba(0,0,0,0.05);
   font-size: 0.9rem;
-  word-break: break-word;
+  color: #0f172a;
+  line-height: 1.5;
 }
 
-.about-image { flex: 1 1 260px; border-radius: 1.5rem; overflow: hidden; }
-.about-image img { width: 100%; height: auto; display: block; }
+.about-badge i { color: var(--primary); margin-right: 4px; }
 
-/* CONTACT */
-.contact-section { padding: 3rem 0; background: #ffffff; }
+.about-image {
+  flex: 1 1 260px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-section {
+  padding: 2.5rem 0 3rem;
+  background: #ffffff;
+}
 
 .contact-wrapper {
   display: flex;
@@ -319,20 +494,47 @@ body {
   box-shadow: 0 12px 28px rgba(0,0,0,0.05);
 }
 
-.contact-info { flex: 1 1 280px; padding: 2rem 1.8rem; background: #0f172a; color: white; }
-.contact-info h3 { font-size: 1.8rem; margin-bottom: 1rem; color: white; }
+.contact-info {
+  flex: 1 1 280px;
+  padding: 2rem 1.6rem;
+  background: #0f172a;
+  color: white;
+}
+
+.contact-info h3 {
+  font-size: clamp(1.5rem, 4vw, 1.8rem);
+  margin-bottom: 1rem;
+  color: white;
+  line-height: 1.25;
+}
+
+.contact-info > p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
 
 .contact-detail {
-  margin: 1.5rem 0;
+  margin: 1.4rem 0;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.8rem;
   flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.contact-detail i {
+  font-size: 1.2rem;
+  width: 1.6rem;
+  color: var(--primary-highlight);
+  flex-shrink: 0;
+}
+
+.contact-detail a {
+  color: var(--primary-highlight);
   word-break: break-word;
 }
 
-.contact-detail i { font-size: 1.3rem; width: 1.8rem; }
-.contact-detail a { color: var(--primary-highlight); text-decoration: none; }
 .contact-detail a:hover { text-decoration: underline; }
 
 .whatsapp-btn {
@@ -340,21 +542,37 @@ body {
   align-items: center;
   gap: 10px;
   background: #25D366;
-  padding: 0.7rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   border-radius: 50px;
   color: white;
   font-weight: 700;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   transition: background 0.2s;
-  text-decoration: none;
   border: none;
   cursor: pointer;
   font-size: 0.95rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .whatsapp-btn:hover { background: #128C7E; }
 
-.contact-form-side { flex: 1 1 300px; padding: 2rem 1.8rem; }
+.contact-note {
+  font-size: 0.8rem;
+  margin-top: 1rem;
+  color: #94a3b8;
+}
+
+.contact-form-side {
+  flex: 1 1 300px;
+  padding: 2rem 1.6rem;
+}
+
+.contact-form-side h3 {
+  margin-bottom: 1.2rem;
+  color: #0f172a;
+  font-size: 1.35rem;
+}
+
 .input-group { margin-bottom: 1.2rem; }
 
 .input-group input,
@@ -364,33 +582,52 @@ body {
   border: 1px solid #e2e8f0;
   border-radius: 1rem;
   font-family: inherit;
-  transition: 0.2s;
-  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-size: 1rem;
+  background: #fff;
+  color: #0f172a;
+  min-height: 48px;
+}
+
+.input-group textarea {
+  min-height: 100px;
+  resize: vertical;
 }
 
 .input-group input:focus,
 .input-group textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary-shadow-soft);
+  box-shadow: 0 0 0 3px var(--primary-shadow-soft);
 }
 
 .btn-submit {
   background: var(--primary);
   border: none;
-  padding: 0.8rem 1.8rem;
+  padding: 0.85rem 1.8rem;
   border-radius: 2rem;
   font-weight: 700;
   color: white;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background 0.2s;
   width: 100%;
   font-size: 1rem;
+  min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .btn-submit:hover { background: var(--primary-hover); }
 
-/* CTA BANNER (used on inner pages) */
+.form-feedback {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--primary);
+  min-height: 1.2em;
+}
+
+/* ============================================================
+   CTA BANNER (shared across pages)
+   ============================================================ */
 .cta-banner {
   background: linear-gradient(135deg, var(--primary-dark), var(--primary));
   color: white;
@@ -401,8 +638,18 @@ body {
   max-width: 1000px;
 }
 
-.cta-banner h2 { font-size: 2rem; margin-bottom: 1rem; }
-.cta-banner p { margin-bottom: 1.5rem; opacity: 0.95; }
+.cta-banner h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.cta-banner p {
+  margin-bottom: 1.5rem;
+  opacity: 0.95;
+  font-size: 1rem;
+  line-height: 1.6;
+}
 
 .cta-banner .btn-primary {
   background: white;
@@ -410,102 +657,61 @@ body {
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-.cta-banner .btn-primary:hover { background: #f1f5f9; }
+.cta-banner .btn-primary:hover {
+  background: #f1f5f9;
+  transform: translateY(-2px);
+}
 
-/* FOOTER */
-footer { background: #0f172a; color: #94a3b8; padding: 1.8rem 0; text-align: center; }
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #0f172a;
+  color: #94a3b8;
+  padding: 1.8rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
 
-footer a { color: var(--primary-highlight); text-decoration: none; }
+footer p { margin: 4px 0; }
+footer i { color: var(--primary-highlight); margin: 0 2px; }
+
+footer a {
+  color: var(--primary-highlight);
+  text-decoration: none;
+}
+
 footer a:hover { text-decoration: underline; }
 
-/* MEDIA QUERIES */
-@media (max-width: 760px) {
-  .header-flex { height: auto; padding: 0.8rem 0; flex-direction: column; gap: 0.6rem; }
-  .logo-area { align-self: center; }
-  .nav-links { gap: 1rem 1.4rem; justify-content: center; width: 100%; }
-  .nav-links a { font-size: 0.9rem; }
-
-  .hero { padding: 1.8rem 0 1.5rem; }
-  .hero-content h1 { font-size: 2.2rem; text-align: center; }
-  .hero-content p { font-size: 1rem; text-align: center; margin-left: auto; margin-right: auto; }
-  .hero-stats { justify-content: center; gap: 1.5rem; }
-  .stat-item { text-align: center; }
-  .btn-primary { display: block; margin-left: auto; margin-right: auto; width: 100%; text-align: center; }
-
-  .page-header { padding: 2rem 0 1.5rem; }
-  .page-header h1 { font-size: 2rem; }
-
-  .section-title { font-size: 1.9rem; margin-bottom: 1.5rem; }
-  .services-grid { grid-template-columns: 1fr; gap: 1.4rem; }
-  .service-image { height: 140px; }
-
-  #projects-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-
-  .about-inner { flex-direction: column; }
-  .about-text h2 { font-size: 1.7rem; text-align: center; }
-  .about-text p { text-align: center; }
-  .about-badge {
-    display: block; text-align: center; font-size: 0.8rem;
-    padding: 0.5rem 0.8rem; margin-left: auto; margin-right: auto; max-width: 95%;
-  }
-  .about-image { width: 100%; }
-
-  .contact-wrapper { flex-direction: column; border-radius: 1.5rem; }
-  .contact-info { padding: 1.8rem 1.5rem; text-align: center; }
-  .contact-info h3 { font-size: 1.6rem; text-align: center; }
-  .contact-detail { justify-content: center; margin: 1rem 0; }
-  .whatsapp-btn { margin-left: auto; margin-right: auto; }
-  .contact-form-side { padding: 1.8rem 1.5rem; }
-  .contact-form-side h3 { text-align: center; font-size: 1.5rem; }
-  .btn-submit { font-size: 1rem; }
-
-  .whatsapp-float { width: 52px; height: 52px; font-size: 28px; bottom: 16px; right: 16px; }
-
-  .cta-banner { margin: 2rem 1rem; padding: 2rem 1.2rem; }
-  .cta-banner h2 { font-size: 1.5rem; }
-}
-
-@media (max-width: 480px) {
-  .container { padding: 0 1rem; }
-  .hero-content h1 { font-size: 1.9rem; }
-  .stat-number { font-size: 1.5rem; }
-  .project-links { justify-content: center; }
-  .project-links a { font-size: 0.85rem; }
-}
 /* ============================================================
    FAQ PAGE
    ============================================================ */
-
 .faq-page-header {
   background: linear-gradient(145deg, #fafcff 0%, #ffffff 100%);
-  padding: 3rem 0 1.25rem;
+  padding: 2.5rem 0 1.25rem;
   text-align: center;
   border-bottom: 1px solid var(--primary-tint);
 }
 
 .faq-page-header h1 {
-  font-size: 2.8rem;
+  font-size: clamp(1.9rem, 6vw, 2.8rem);
   font-weight: 800;
   color: #0f172a;
   margin-bottom: 0.75rem;
   letter-spacing: -0.02em;
 }
 
-.faq-page-header .hero-highlight {
-  color: var(--primary);
-  border-bottom: 3px solid var(--primary-highlight);
-}
-
 .faq-subhead {
   color: #475569;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   max-width: 700px;
   margin: 0 auto;
   line-height: 1.6;
 }
 
 .faq-section {
-  padding: 2.5rem 0 3rem;
+  padding: 2rem 0 3rem;
   background: #ffffff;
 }
 
@@ -522,7 +728,7 @@ footer a:hover { text-decoration: underline; }
   border: 1px solid var(--primary-tint);
   border-radius: 1.25rem;
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .faq-item:hover {
@@ -530,34 +736,34 @@ footer a:hover { text-decoration: underline; }
   box-shadow: 0 10px 20px -12px var(--primary-shadow-soft);
 }
 
-.faq-item details {
-  width: 100%;
-}
+.faq-item details { width: 100%; }
 
 .faq-item summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem 1.5rem;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: #0f172a;
   cursor: pointer;
   list-style: none;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease;
+  min-height: 56px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::marker { content: ''; }
 
-.faq-item summary:hover {
-  color: var(--primary);
-}
+.faq-item summary:hover { color: var(--primary); }
+
+.faq-question { flex: 1; line-height: 1.45; }
 
 .faq-chevron {
   font-size: 0.9rem;
   color: var(--primary);
-  margin-left: 1rem;
   flex-shrink: 0;
   transition: transform 0.25s ease, color 0.2s ease;
 }
@@ -572,28 +778,21 @@ footer a:hover { text-decoration: underline; }
 }
 
 .faq-answer {
-  padding: 1rem 1.5rem 1.4rem;
+  padding: 1rem 1.35rem 1.4rem;
   color: #334155;
-  font-size: 1rem;
+  font-size: 0.97rem;
   line-height: 1.65;
 }
 
-.faq-answer p {
-  margin-bottom: 0.75rem;
-}
-
-.faq-answer p:last-child {
-  margin-bottom: 0;
-}
+.faq-answer p { margin-bottom: 0.75rem; }
+.faq-answer p:last-child { margin-bottom: 0; }
 
 .faq-answer ul {
   margin: 0.5rem 0 0.75rem 1.25rem;
   padding-left: 0.25rem;
 }
 
-.faq-answer li {
-  margin-bottom: 0.35rem;
-}
+.faq-answer li { margin-bottom: 0.35rem; }
 
 .faq-answer a {
   color: var(--primary);
@@ -618,33 +817,267 @@ footer a:hover { text-decoration: underline; }
 }
 
 .faq-cta p {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #334155;
   margin-bottom: 1.2rem;
 }
 
-.faq-cta .btn-primary {
-  background-color: var(--primary);
-  color: #fff;
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.text-center { text-align: center; }
+
+/* Touch-friendly tap targets */
+a, button, .btn-primary, .btn-submit, .whatsapp-btn,
+.whatsapp-float, .faq-item summary {
+  -webkit-tap-highlight-color: transparent;
 }
 
-.faq-cta .btn-primary:hover {
-  background-color: var(--primary-hover);
+/* ============================================================
+   BREAKPOINT: TABLET (640px+)
+   ============================================================ */
+@media (min-width: 640px) {
+  .container { padding: 0 1.75rem; }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  #projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .service-image { height: 160px; }
+  .project-image { height: 200px; }
+
+  .hero-stats { gap: 2.5rem; }
+
+  .contact-info,
+  .contact-form-side { padding: 2.25rem 2rem; }
 }
 
+/* ============================================================
+   BREAKPOINT: DESKTOP (1024px+)
+   ============================================================ */
+@media (min-width: 1024px) {
+  .container { padding: 0 2rem; }
+
+  .services-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.8rem;
+  }
+
+  #projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.8rem;
+  }
+
+  .hero { padding: 3.5rem 0 3rem; }
+  .hero-content p { font-size: 1.1rem; }
+
+  .logo-text { font-size: 1.7rem; }
+  .logo-img { width: 44px; height: 44px; }
+
+  .nav-links { gap: 2rem; }
+  .nav-links a { font-size: 1rem; }
+
+  .service-image { height: 170px; }
+  .project-image { height: 200px; }
+}
+
+/* ============================================================
+   BREAKPOINT: LARGE DESKTOP (1280px+)
+   ============================================================ */
+@media (min-width: 1280px) {
+  #projects-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================================
+   BREAKPOINT: MOBILE (max-width: 760px)
+   ============================================================ */
 @media (max-width: 760px) {
-  .faq-page-header { padding: 2rem 0 1.25rem; }
-  .faq-page-header h1 { font-size: 2rem; }
-  .faq-subhead { font-size: 1rem; padding: 0 0.5rem; }
-  .faq-section { padding: 1.75rem 0 2.25rem; }
-  .faq-item summary { padding: 1rem 1.15rem; font-size: 0.98rem; }
-  .faq-answer { padding: 0.9rem 1.15rem 1.2rem; font-size: 0.95rem; }
+  .container { padding: 0 1rem; }
+
+  /* Header stacks, nav wraps and centers */
+  .header-flex {
+    height: auto;
+    padding: 0.8rem 0;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .logo-area { align-self: center; }
+  .logo-img { width: 36px; height: 36px; }
+  .logo-text { font-size: 1.35rem; }
+
+  .nav-links {
+    gap: 0.5rem 1rem;
+    justify-content: center;
+    width: 100%;
+  }
+  .nav-links a { font-size: 0.9rem; padding: 4px 2px; }
+
+  /* Hero */
+  .hero { padding: 1.75rem 0 1.5rem; }
+  .hero-content h1 { font-size: 1.9rem; text-align: center; }
+  .hero-content p {
+    font-size: 0.97rem;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-stats {
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1.25rem 0;
+  }
+  .stat-item { text-align: center; font-size: 0.85rem; }
+  .stat-number { font-size: 1.5rem; }
+
+  .hero-content .btn-primary {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .hero-image { flex-basis: 100%; }
+
+  /* Page header */
+  .page-header { padding: 1.75rem 0 1.5rem; }
+  .page-header h1 { font-size: 1.8rem; }
+  .page-header p { font-size: 0.97rem; padding: 0 0.25rem; }
+
+  /* Section titles */
+  .section-title { font-size: 1.6rem; margin-bottom: 1.5rem; }
+
+  /* Services */
+  .services-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .service-image { height: 160px; }
+
+  /* Projects */
+  #projects-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .project-links { justify-content: flex-start; }
+
+  /* About */
+  .about-inner { flex-direction: column; gap: 1.5rem; }
+  .about-text h2 { text-align: center; font-size: 1.6rem; }
+  .about-text p { text-align: left; }
+  .about-badge {
+    display: block;
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 0.6rem 0.9rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    line-height: 1.55;
+  }
+  .about-image { width: 100%; }
+
+  /* Contact */
+  .contact-wrapper { flex-direction: column; border-radius: 1.5rem; }
+  .contact-info {
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+  }
+  .contact-info h3 { text-align: center; font-size: 1.55rem; }
+  .contact-detail {
+    justify-content: center;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+  }
+  .whatsapp-btn { margin-left: auto; margin-right: auto; }
+  .contact-form-side { padding: 1.75rem 1.25rem; }
+  .contact-form-side h3 { text-align: center; font-size: 1.3rem; }
+
+  /* FAQ */
+  .faq-page-header { padding: 1.75rem 0 1.25rem; }
+  .faq-page-header h1 { font-size: 1.8rem; }
+  .faq-subhead { font-size: 0.97rem; padding: 0 0.5rem; }
+  .faq-section { padding: 1.5rem 0 2.25rem; }
+  .faq-item summary { padding: 1rem 1.1rem; font-size: 0.97rem; }
+  .faq-answer { padding: 0.9rem 1.1rem 1.2rem; font-size: 0.94rem; }
   .faq-cta { padding: 1.5rem 1.1rem; margin-top: 2rem; }
   .faq-cta p { font-size: 1rem; }
+
+  /* CTA banner */
+  .cta-banner {
+    margin: 2rem 0.5rem;
+    padding: 2rem 1.2rem;
+    border-radius: 1.5rem;
+  }
+  .cta-banner h2 { font-size: 1.5rem; }
+  .cta-banner p { font-size: 0.95rem; }
+  .cta-banner .btn-primary { display: inline-block; width: auto; }
+
+  /* WhatsApp float */
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    font-size: 27px;
+    bottom: 16px;
+    right: 16px;
+  }
 }
 
-@media (max-width: 480px) {
-  .faq-page-header h1 { font-size: 1.8rem; }
-  .faq-item summary { font-size: 0.95rem; padding: 0.9rem 1rem; }
-  .faq-answer { padding: 0.85rem 1rem 1.1rem; font-size: 0.92rem; }
+/* ============================================================
+   BREAKPOINT: VERY SMALL PHONES (max-width: 380px)
+   ============================================================ */
+@media (max-width: 380px) {
+  .container { padding: 0 0.75rem; }
+
+  .logo-text { font-size: 1.2rem; }
+  .logo-img { width: 32px; height: 32px; }
+  .nav-links a { font-size: 0.85rem; }
+
+  .hero-content h1 { font-size: 1.65rem; }
+  .hero-content p { font-size: 0.92rem; }
+  .stat-number { font-size: 1.35rem; }
+
+  .page-header h1 { font-size: 1.55rem; }
+  .page-header p { font-size: 0.92rem; }
+
+  .section-title { font-size: 1.45rem; }
+
+  .btn-primary {
+    font-size: 0.95rem;
+    padding: 0.75rem 1.2rem;
+  }
+
+  .service-title { font-size: 1.05rem; }
+  .service-desc { font-size: 0.9rem; }
+  .service-image { height: 140px; }
+
+  .project-title { font-size: 1rem; }
+  .project-description { font-size: 0.85rem; }
+  .project-image { height: 160px; }
+
+  .about-text h2 { font-size: 1.45rem; }
+  .about-badge { font-size: 0.78rem; }
+
+  .contact-info h3 { font-size: 1.4rem; }
+  .contact-detail { font-size: 0.87rem; }
+  .contact-form-side h3 { font-size: 1.2rem; }
+  .input-group input,
+  .input-group textarea { font-size: 0.95rem; padding: 0.8rem 0.9rem; }
+
+  .faq-page-header h1 { font-size: 1.6rem; }
+  .faq-item summary { font-size: 0.92rem; padding: 0.85rem 0.95rem; }
+  .faq-answer { padding: 0.85rem 0.95rem 1.1rem; font-size: 0.9rem; }
+
+  .cta-banner { padding: 1.75rem 1rem; }
+  .cta-banner h2 { font-size: 1.35rem; }
+  .cta-banner p { font-size: 0.9rem; }
+
+  .whatsapp-float {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    bottom: 14px;
+    right: 14px;
+  }
 }
